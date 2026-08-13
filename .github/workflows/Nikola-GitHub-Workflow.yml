@@ -11,17 +11,30 @@
 # getnikola.com/listings/github-workflow.yml.html
 # getnikola.com/listings/github-workflow.yml
 
-# .github/workflows/Nikola-GitHub-Workflow.yml
-name: Nikola-GitHub-Workflow
+# 20260814
+# workflow 中添加安全目录配置
+# getnikola/nikola-action 之前添加 git config 命令
 
-on: [push]
+# .github/workflows/Nikola-GitHub-Workflow.yml
+# name: Nikola-GitHub-Workflow
+
+# on: [push]
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
   nikola_build:
     runs-on: ubuntu-latest
     name: 'Deploy Nikola to GitHub Pages'
     steps:
-    - name: Check out
-      uses: actions/checkout@v2
-    - name: Build and Deploy Nikola
-      uses: getnikola/nikola-action@v2
+      - name: Check out
+        uses: actions/checkout@v2
+      # 20260814
+      - name: Configure Git safe directory
+        run: git config --global --add safe.directory /github/workspace
+      - name: Build and Deploy Nikola
+        uses: getnikola/nikola-action@v2
