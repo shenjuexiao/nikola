@@ -216,3 +216,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 20260813
+# Nikola
+cache
+.doit.db
+__pycache__
+output

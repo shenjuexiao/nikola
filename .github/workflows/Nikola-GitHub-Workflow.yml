@@ -1,0 +1,27 @@
+# Nikola-GitHub-Workflow.yml
+# github.com/shenjuexiao
+# 20260813
+
+# getnikola.com/blog/automating-nikola-rebuilds-with-github-actions.html
+# Automating Nikola rebuilds with GitHub Actions
+
+# getnikola.com/blog/automating-nikola-rebuilds-with-github-actions.html#setting-up-github-actions
+# Setting up GitHub Actions
+
+# getnikola.com/listings/github-workflow.yml.html
+# getnikola.com/listings/github-workflow.yml
+
+# .github/workflows/Nikola-GitHub-Workflow.yml
+name: Nikola-GitHub-Workflow
+
+on: [push]
+
+jobs:
+  nikola_build:
+    runs-on: ubuntu-latest
+    name: 'Deploy Nikola to GitHub Pages'
+    steps:
+    - name: Check out
+      uses: actions/checkout@v2
+    - name: Build and Deploy Nikola
+      uses: getnikola/nikola-action@v2

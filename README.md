@@ -1,2 +1,1 @@
-# nikola
-getnikola/nikola
+# nikola.shenjuexiao.com
