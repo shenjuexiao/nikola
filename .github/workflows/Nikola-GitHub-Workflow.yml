@@ -38,14 +38,14 @@ jobs:
         # with:
           # 可选：直接在 checkout 时配置安全目录
           # safe-directory: /github/workspace
-      
-      # 20260814
-      # - name: Configure Git safe directory
-        # run: git config --global --add safe.directory /github/workspace
-        
+            
       # 20260814
       # - name: Build and Deploy Nikola
-        # uses: getnikola/nikola-action@v2   
+        # uses: getnikola/nikola-action@v2
+        
+      - name: Git safe.directory
+        run: git config --global --add safe.directory /github/workspace   
+        
       - name: Build and Deploy Nikola
         uses: getnikola/nikola-action@v4
         with:
