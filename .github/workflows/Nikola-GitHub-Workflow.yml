@@ -48,5 +48,7 @@ jobs:
         
       - name: Build and Deploy Nikola
         uses: getnikola/nikola-action@v4
+        env:
+          GIT_CONFIG_PARAMETERS: "'safe.directory=/github/workspace'"        
         with:
           dry_run: false
