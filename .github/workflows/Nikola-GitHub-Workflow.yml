@@ -1,4 +1,4 @@
-# nikola-deploy-github-cn.yml
+# nikola-output-github-cn.yml
 # github.com/shenjuexiao
 # 20260829
 
@@ -11,15 +11,15 @@
 # getnikola.com/listings/github-workflow.yml.html
 # getnikola.com/listings/github-workflow.yml
 
-# .github/workflows/nikola-deploy-github-cn.yml
-name: nikola-deploy-github-cn
+# .github/workflows/nikola-output-github-cn.yml
+name: nikola-output-github-cn
 
 on:
   push:
     branches: [ main, master ]
 
 jobs:
-  build:
+  build-deploy:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -48,18 +48,47 @@ jobs:
           fi
           nikola build
       
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./output
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
       - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./output
+          publish_branch: gh-pages
+          force_orphan: true
+
+      # 部署构建产物到外部仓库
+      # - name: Deploy to target repository
+        # uses: peaceiris/actions-gh-pages@v4
+        # with:
+          # Set Runner's Access Token github_token
+          # github_token: ${{ secrets.GITHUB_TOKEN }}
+          # Set SSH Private Key deploy_key
+          # deploy_key: ${{ secrets.ACTIONS_DEPLOY_KEY }}
+          # Set Personal Access Token personal_token
+          # personal_token: ${{ secrets.PERSONAL_TOKEN }}   
+          # 外部仓库无法使用 GITHUB_TOKEN 自动注入
+          # github_token: ${{ secrets.GITHUB_TOKEN }}
+          # 源仓库设置 PERSONAL_TOKEN
+          # personal_token: ${{ secrets.SHENJUEXIAO }} 
+          # 部署仓库（用户名/仓库）
+          # external_repository: shenjuexiao/nikola-output
+          # Set Another GitHub Pages Branch publish_branch
+          # 部署分支（默认 gh-pages）
+          # publish_branch: gh-pages
+          # 部署文件夹（构建产物目录 Astro / VitePress 默认输出 dist）
+          # publish_dir: ./output
+          # 保留历史提交记录（可选）
+          # keep_files: false
+          # 部署强制推送
+          # force_orphan: false
+          # 提交信息（可选）
+          # commit_message: 'Deploy Antoher site - ${{ github.sha }}'
+          # 允许外部用户提交（可选，公共仓库建议设为 true）
+          # allow_empty_commit: false
+          # 自定义域名（可选，如果你的站点使用自定义域名）
+          # cname: nikola-output.shenjuexiao.com
+          # 用户信息
+          # user_name: "github-actions[bot]"
+          # user_email: "github-actions[bot]@users.noreply.github.com"
+          # user_name: "shenjuexiao"
+          # user_email: "shenjuexiao@qq.com"
