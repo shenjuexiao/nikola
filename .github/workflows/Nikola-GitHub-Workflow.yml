@@ -1,17 +1,19 @@
-name: Build Nikola Site
+name: Deploy Nikola Site
 
 on:
   push:
     branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     
     steps:
     - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
     
     - name: Setup Python
       uses: actions/setup-python@v4
@@ -20,24 +22,21 @@ jobs:
     
     - name: Install Nikola
       run: |
-        pip install --upgrade pip
         pip install nikola
         
-        # 如果有额外的依赖
-        if [ -f requirements.txt ]; then
-          pip install -r requirements.txt
-        fi
-    
-    - name: Build site
+    - name: Build
       run: |
-        # 直接在根目录构建
+        # 检查是否存在 conf.py
+        if [ ! -f conf.py ]; then
+          echo "No conf.py found, creating demo site..."
+          nikola init --demo .
+        fi
         nikola build
-        
-        # 或者如果源文件在特定目录
-        # cd src && nikola build
     
-    - name: Upload artifact (optional)
-      uses: actions/upload-artifact@v3
+    - name: Deploy to GitHub Pages
+      uses: peaceiris/actions-gh-pages@v3
       with:
-        name: site
-        path: output
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./output
+        publish_branch: gh-pages
+        force_orphan: true
