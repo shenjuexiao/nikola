@@ -52,3 +52,7 @@ jobs:
           GIT_CONFIG_PARAMETERS: "'safe.directory=/github/workspace'"        
         with:
           dry_run: false
+          # 指定源目录为当前目录，而不是 src
+          source: .
+      
+      
