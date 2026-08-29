@@ -16,10 +16,9 @@
 # getnikola/nikola-action 之前添加 git config 命令
 
 # .github/workflows/Nikola-GitHub-Workflow.yml
-# name: Nikola-GitHub-Workflow
+name: Nikola-GitHub-Workflow
 
 # on: [push]
-
 on:
   push:
     branches:
