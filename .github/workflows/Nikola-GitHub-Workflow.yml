@@ -71,6 +71,7 @@ jobs:
           publish_dir: ./output
           publish_branch: gh-pages
           force_orphan: true
+          cname: nikola.shenjuexiao.com
 
       # 部署构建产物到外部仓库
       # - name: Deploy to target repository
