@@ -46,7 +46,7 @@ jobs:
             echo "No conf.py found, creating demo site..."
               nikola init --demo .
           fi
-        nikola build
+          nikola build
       
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
